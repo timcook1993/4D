@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bet Form</title>
+
+<style>
+body {
+  font-family: Arial;
+  max-width: 500px;
+  margin: auto;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  box-sizing: border-box;
+}
+
+.row {
+  display: flex;
+  gap: 5px;
+}
+
+.row input, .row select {
+  width: 33%;
+}
+
+button {
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Bet Form</h2>
+
+<label>Phone</label>
+<input type="text" id="phone">
+
+<label>Code</label>
+<input type="text" id="code">
+
+<label>Date</label>
+<input type="date" id="date">
+
+<label>Brand</label>
+<select id="brand" multiple>
+<option>M</option>
+<option>K</option>
+<option>T</option>
+<option>W</option>
+<option>B</option>
+<option>D</option>
+<option>S</option>
+<option>GD</option>
+<option>PD</option>
+<option>LK</option>
+<option>9L</option>
+</select>
+
+<h3>Numbers</h3>
+
+<div id="numbers">
+  <div class="row">
+    <input type="text" placeholder="Number">
+    <input type="text" placeholder="Amount">
+    <select>
+      <option value="">-- Select --</option>
+      <option value="Box">Box</option>
+      <option value="IBox">IBox</option>
+      <option value="A">A</option>
+      <option value="B">B</option>
+    </select>
+  </div>
+</div>
+
+<button onclick="addRow()">+ Add</button>
+<button onclick="submitForm()">Submit</button>
+
+<script>
+
+function addRow() {
+  let div = document.createElement("div");
+  div.className = "row";
+  div.innerHTML = `
+    <input type="text" placeholder="Number">
+    <input type="text" placeholder="Amount">
+    <select>
+      <option value="">-- Select --</option>
+      <option value="Box">Box</option>
+      <option value="IBox">IBox</option>
+      <option value="A">A</option>
+      <option value="B">B</option>
+    </select>
+  `;
+  document.getElementById("numbers").appendChild(div);
+}
+
+function submitForm() {
+
+  let phone = document.getElementById("phone").value;
+  let code = document.getElementById("code").value;
+  let date = document.getElementById("date").value;
+
+  let brandSelect = document.getElementById("brand");
+  let selectedBrands = [];
+  for (let option of brandSelect.options) {
+    if (option.selected) {
+      selectedBrands.push(option.value);
+    }
+  }
+
+  let rows = document.querySelectorAll("#numbers .row");
+  let numberText = "";
+
+  rows.forEach(row => {
+    let number = row.children[0].value;
+    let amount = row.children[1].value;
+    let type = row.children[2].value;
+
+    if (number && amount && type) {
+      numberText += number + " - RM" + amount + " (" + type + ")\n";
+    }
+  });
+
+  let message =
+  "Phone : " + phone + "\n" +
+  "Code : " + code + "\n" +
+  "Date : " + date + "\n\n" +
+  selectedBrands.join("/") + "\n" +
+  numberText;
+
+  // 🔥 关键修正（Safari 必须）
+  let encodedMessage = encodeURIComponent(message);
+
+  // ⚠️ 改成你的客服号码
+  let whatsappURL = "https://wa.me/601112117211?text=" + encodedMessage;
+
+  window.location.href = whatsappURL;
+}
+
+</script>
+
+</body>
+</html>
